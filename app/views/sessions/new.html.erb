@@ -1,0 +1,25 @@
+<h1 class="text-center mt-4">Log in</h1>
+
+<div style="background-color: teal;" class="container p-4 mt-3 rounded text-white">
+    <%= form_with(scope: :session, url: login_path, local: true) do |f| %>
+        <div class="form-group row mt-4">
+            <%= f.label :email, class: "col-sm-2 col-form-label" %>
+            <div class="col-sm-10">
+                <%= f.text_field :email, class: "form-control", placeholder: "abc@gmail.com", type: "email" %>
+            </div>
+        </div>
+        <div class="form-group row mt-4">
+            <%= f.label :password, class: "col-sm-2 col-form-label" %>
+            <div class="col-sm-10">
+                <%= f.password_field :password, class: "form-control", placeholder: "Enter your password" %>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center mt-3">
+            <%= f.submit "Log in", class: "btn btn-lg btn-success" %>
+        </div>
+    <% end %>
+</div>
+<br>
+<div class="row justify-content-center">
+    <%= link_to "[Cancel and return to articles listing page]", articles_path, class: "d-inline-block ms-auto text-center" %>
+</div>

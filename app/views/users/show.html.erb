@@ -1,0 +1,15 @@
+<h1 class="text-center mt-4">
+    <%= @user.username.capitalize %>&apos;s profile
+</h1>
+<%= gravatar_for @user, size: 200 %>
+<% if logged_in? and current_user == @user %>
+    <div class="text-center mt-4">
+        <a href="<%= edit_user_path(@user) %>" class="btn btn-outline-info">Edit your profile</a>
+    </div>
+<% end %>
+<% if @user.articles.size > 0 %>
+    <h3 class="text-center mt-4">Articles</h3>
+    <div class="py-4">
+        <%= render 'articles/article' %>
+    </div>
+<% end %>

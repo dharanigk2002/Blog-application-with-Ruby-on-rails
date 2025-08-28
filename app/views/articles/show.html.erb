@@ -1,0 +1,33 @@
+<div class="bg-light" style="min-height: 100vh;">
+    <div class="container p-4">
+        <h2 class="text-center display-3 mb-4"><%= @article.title %></h2>
+            <div class="row justify-content-md-center">
+                <div class="col-md-6 mt-4">
+                        <div class="card shadow mb-5 text-center">
+                            <div class="card-header">
+                                <i>by <%= @article.user&.username.capitalize %></i>
+                                <a class="d-block mt-2" href="<%= user_path(@article.user) %>"><%= gravatar_for @article.user %></a>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text"><%= simple_format(@article.description.capitalize) %></p>
+                                <% if logged_in? && (@article.user == current_user || current_user.admin?) %>
+                                    <div class="d-flex justify-content-center gap-2">
+                                            <a href="<%= edit_article_path(@article) %>" class="btn btn-outline-info">Edit</a>
+                                            <%= button_to "Delete", article_path(@article), method: :delete, data: { confirm: "Are you sure want to delete?" }, class: "btn btn-outline-danger" %>
+                                    </div>
+                                <% end %>
+                            </div>
+                            <div class="card-footer text-muted">
+                                <small>created <%= time_ago_in_words(@article.created_at) %>, edited <%= time_ago_in_words(@article.updated_at) %></small>
+                            </div>
+                        </div>
+                </div>
+        </div>
+        <br>
+        <div class="row text-center">
+            <div>
+                <%= link_to "Back to home page", root_path %> | <%= link_to "Create new article", new_article_path %>
+            </div>
+        </div>
+    </div>
+</div>

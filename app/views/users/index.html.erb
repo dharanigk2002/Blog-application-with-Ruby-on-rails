@@ -1,0 +1,27 @@
+<h1 class="text-center">Bloggers</h1>
+<div class="row justify-content-md-center">
+                <div class="col-md-6 my-5">
+                    <% @users.each do |user| %>
+                        <div class="card shadow mb-5 text-center">
+                            <div class="card-header">
+                                <a href="<%= user_path(user) %>"><%= user.username %></a>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-success">
+                                    <a href="<%= user_path(user) %>"><%= gravatar_for user, size: 150 %></a>
+                                </h5>
+                                <p class="card-text"><%= pluralize(user.articles.size, "article") %></p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="<%= user_path(user) %>" class="btn btn-outline-success">View profile</a>
+                                    <% if logged_in? && current_user == user %>
+                                        <a href="<%= edit_user_path(user) %>" class="btn btn-outline-info">Edit profile</a>
+                                    <% end %>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted">
+                                <small>Joined <%= time_ago_in_words(user.created_at) %> ago, updated <%= time_ago_in_words(user.updated_at) %> ago</small>
+                            </div>
+                        </div>
+                    <% end %>
+                </div>
+</div>

@@ -1,0 +1,62 @@
+<nav class="position-sticky sticky-top navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fs-2" href="<%= root_path %>">BLOG APP</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="<%= users_path %>">Bloggers</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Articles
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <% if logged_in? %>
+            <a class="dropdown-item" href="<%= new_article_path %>">Create new article</a>
+          <% end %>
+          <a class="dropdown-item" href="<%= articles_path %>">View articles</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="#">Something else here</a>
+        </div>
+      </li>
+      <% if logged_in? %>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <%= "(Admin)" if current_user.admin? %> Profile [<%= current_user.username %>]
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <a class="dropdown-item" href="<%= user_path(current_user) %>">View your profile</a>
+            <a class="dropdown-item" href="<%= edit_user_path(current_user) %>">Edit your profile</a>
+            <%= button_to "Delete profile", user_path(current_user), class: "dropdown-item text-danger", method: :delete %>
+          </div>
+        </li>
+      <% end %>
+      <% if !logged_in? %>
+        <li class="nav-item">
+          <%= link_to "Login", login_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Sign up", signup_path, class: "nav-link" %>
+        </li>
+      <% else %>
+      <li class="nav-item">
+          <%= link_to current_user.username.capitalize, user_path(current_user) , class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= button_to "Logout", logout_path, method: :delete , class: "nav-link" %>
+        </li>
+      <% end %>
+    </ul>
+    <form class="form-inline ms-auto my-2 my-lg-0">
+        <div class="input-group">
+            <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+        </div>
+    </form>
+  </div>
+    </div>
+</nav>
